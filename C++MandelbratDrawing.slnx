@@ -1,0 +1,10 @@
+<Solution>
+  <Configurations>
+    <Platform Name="ARM64" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Project Path="C++MandelbratDrawing.vcxproj" Id="a3854368-647f-45b5-88bf-045092934b1b">
+    <Deploy />
+  </Project>
+</Solution>

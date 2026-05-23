@@ -1,0 +1,88 @@
+#version 450
+
+layout (local_size_x = 16, local_size_y = 16, local_size_z = 1) in;
+
+// C# BurningShipPushConstants:
+//   public struct BurningShipPushConstants
+//   {
+//       public double Xa, Ya, Zoom;
+//       public int MaxIters, ImgX, ImgY;
+//       public byte ColorR, ColorG, ColorB;
+//   }
+layout(push_constant) uniform PushConstants
+{
+    double Xa;
+    double Ya;
+    double Zoom;
+    int MaxIters;
+    int ImgX;
+    int ImgY;
+    uint ColorR;
+    uint ColorG;
+    uint ColorB;
+} pc;
+
+layout(set = 0, binding = 0, std430) buffer OutputImage
+{
+    uint data[];
+} outputImage;
+
+void main()
+{
+    uint x = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+
+    if (x >= uint(pc.ImgX) || y >= uint(pc.ImgY))
+        return;
+
+    double aspect = double(pc.ImgX) / double(pc.ImgY);
+    double height = 2.5 / pc.Zoom;
+    double width = height * aspect;
+
+    double xa = pc.Xa;
+    double ya = pc.Ya;
+    double xb = xa + width;
+    double yb = ya + height;
+
+    double cx = xa + (xb - xa) * double(x) / double(pc.ImgX);
+    double cy = ya + (yb - ya) * double(y) / double(pc.ImgY);
+
+    // Burning Ship iteration (matches your CPU BurningShipIteration)
+    double zx = 0.0;
+    double zy = 0.0;
+    int i = 0;
+
+    while (zx * zx + zy * zy < 4.0 && i < pc.MaxIters)
+    {
+        double temp = zx * zx - zy * zy + cx;
+        zy = abs(2.0 * zx * zy) + cy;
+        zx = temp;
+        i++;
+    }
+
+    uint r;
+    uint g;
+    uint b;
+
+    if (i == pc.MaxIters)
+    {
+        // Interior: use the full base color (matches CPU GetColor)
+        r = pc.ColorR;
+        g = pc.ColorG;
+        b = pc.ColorB;
+    }
+    else
+    {
+        // Escaped: linear gradient from black to base color (matches CPU GetColor)
+        float t = float(i) / float(pc.MaxIters);
+        r = uint(float(pc.ColorR) * t);
+        g = uint(float(pc.ColorG) * t);
+        b = uint(float(pc.ColorB) * t);
+    }
+
+    uint a = 255u;
+    uint color = (a << 24) | (b << 16) | (g << 8) | r;
+
+    uint index = y * uint(pc.ImgX) + x;
+    outputImage.data[index] = color;
+}

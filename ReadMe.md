@@ -1,0 +1,3 @@
+This really was just for fun.  I Love some of the images that can be created.
+I started this project because while C# does it well, I wanted to do it quicker while also playing around with using a GPU to perform many of the calculations.
+It is not currently functional, or wasn't last time I worked on it.  The image wasn't being displayed, which is kind of the base function of an image generator...

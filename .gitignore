@@ -1,32 +1,138 @@
-# Prerequisites
-*.d
+## Visual Studio User-Specific Files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
 
-# Compiled Object files
-*.slo
-*.lo
-*.o
+## User-specific files (Copilot, settings, etc.)
+.vs/
+.vscode/
+*.vcxproj.user
+*.vcxproj.filters
+
+## Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Ll]ogs/
+
+## Visual Studio cache/options
+.vs/
+*.suo
+*.user
+*.sln.docstates
+*.opendb
+*.db
+*.db-shm
+*.db-wal
+*.ipch
+*.VC.VC.opendb
+
+## Copilot and AI assistant files
+.github/copilot/
+*.copilot
+copilot-chat/
+
+## ReSharper/Rider
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+.idea/
+
+## NuGet Packages
+*.nupkg
+**/packages/*
+!**/packages/build/
+*.nuget.props
+*.nuget.targets
+
+## Build Results
+*.ilk
+*.meta
 *.obj
-
-# Precompiled Headers
-*.gch
+*.iobj
 *.pch
+*.pdb
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp
+*.tmp_proj
+*_wpftmp.csproj
+*.log
+*.tlog
+*.vspscc
+*.vssscc
+.builds
+*.pidb
+*.svclog
+*.scc
 
-# Compiled Dynamic libraries
+## Visual C++ cache
+ipch/
+*.aps
+*.ncb
+*.sdf
+*.cachefile
+*.VC.db
+*.VC.VC.opendb
+
+## Compiled Dynamic libraries
 *.so
 *.dylib
 *.dll
 
-# Fortran module files
-*.mod
-*.smod
-
-# Compiled Static libraries
+## Compiled Static libraries
 *.lai
 *.la
 *.a
-*.lib
+*.lib (except project-specific ones you may need)
 
-# Executables
+## Executables
 *.exe
 *.out
 *.app
+
+## Windows image file caches
+Thumbs.db
+ehthumbs.db
+
+## Folder config file
+Desktop.ini
+
+## Backup & report files
+*.bak
+*.backup
+_UpgradeReport_Files/
+Backup*/
+UpgradeLog*.XML
+UpgradeLog*.htm
+ServiceFabricBackup/
+
+## Keep these essential files
+!.gitignore
+!.gitattributes
+
+## Generated Files
+Generated Files/
+**/Generated Files/
+*.g.h
+*.g.cpp
+*.g.cs
+**/XamlTypeInfo.g.*

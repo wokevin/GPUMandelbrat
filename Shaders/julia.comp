@@ -1,0 +1,86 @@
+#version 450
+
+layout(local_size_x = 16, local_size_y = 16) in;
+
+layout(push_constant) uniform PushConstants
+{
+    float Xa;
+    float Ya;
+    float Xb;
+    float Yb;
+    float CjReal;
+    float CjImag;
+    int MaxIters;
+    int ImgX;
+    int ImgY;
+    uint ColorR;
+    uint ColorG;
+    uint ColorB;
+} pc;
+
+layout(std430, binding = 0) buffer OutputBuffer
+{
+    uint data[];
+} outputImage;
+
+int computeJulia(float cx, float cy)
+{
+    float zx = cx;
+    float zy = cy;
+    
+    for (int i = 0; i < pc.MaxIters; i++)
+    {
+        float zx2 = zx * zx;
+        float zy2 = zy * zy;
+        float mag2 = zx2 + zy2;
+        
+        if (mag2 > 4.0)
+            return i;
+        
+        float temp = zx2 - zy2 + pc.CjReal;
+        zy = 2.0 * zx * zy + pc.CjImag;
+        zx = temp;
+    }
+    
+    return pc.MaxIters;
+}
+
+uint colorize(int iterations)
+{
+    uint a = 255u;
+    uint r, g, b;
+    
+    if (iterations == pc.MaxIters)
+    {
+        r = pc.ColorR;
+        g = pc.ColorG;
+        b = pc.ColorB;
+    }
+    else
+    {
+        float t = float(iterations) / float(pc.MaxIters);
+        r = uint(float(pc.ColorR) * t);
+        g = uint(float(pc.ColorG) * t);
+        b = uint(float(pc.ColorB) * t);
+    }
+    
+    return (a << 24) | (b << 16) | (g << 8) | r;
+}
+
+void main()
+{
+    uint x = gl_GlobalInvocationID.x;
+    uint y = gl_GlobalInvocationID.y;
+
+    if (x >= uint(pc.ImgX) || y >= uint(pc.ImgY))
+        return;
+
+    float cx = pc.Xa + (pc.Xb - pc.Xa) * float(x) / float(pc.ImgX);
+    float cy = pc.Ya + (pc.Yb - pc.Ya) * float(y) / float(pc.ImgY);
+
+    int iterations = computeJulia(cx, cy);
+    uint color = colorize(iterations);
+
+    uint index = y * uint(pc.ImgX) + x;
+    outputImage.data[index] = color;
+}
